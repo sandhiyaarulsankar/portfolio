@@ -1,0 +1,1150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sandhiya Sankar | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Montserrat:wght@800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #6C63FF;
+            --secondary-color: #FF6584;
+            --dark-color: #2A2D43;
+            --light-color: #F8F9FA;
+            --accent-color: #36D1DC;
+        }
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    color: #2A2D43;
+    background: linear-gradient(
+        135deg,
+        #f3f0ff 0%,   /* lavender */
+        #fafaff 70%,  /* off white */
+        #ffffff 100%
+    );
+}
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Profile Corner Section */
+        .profile-corner {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1001;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(108, 99, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(108, 99, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .profile-corner:hover {
+            box-shadow: 0 15px 40px rgba(108, 99, 255, 0.25);
+            transform: translateY(-5px);
+        }
+
+        .profile-photo-container {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--primary-color);
+            position: relative;
+            box-shadow: 0 5px 15px rgba(108, 99, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .profile-photo-container:hover {
+            transform: scale(1.1);
+            border-color: var(--accent-color);
+        }
+
+        .profile-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .social-links-corner {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            text-decoration: none;
+            color: white;
+            font-size: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .linkedin-link {
+            background: linear-gradient(135deg, #0077B5, #00A0DC);
+        }
+
+        .github-link {
+            background: linear-gradient(135deg, #333, #666);
+        }
+
+        .social-link i {
+            transition: transform 0.3s ease;
+        }
+
+        .social-link:hover i {
+            transform: scale(1.2);
+        }
+
+        /* Header & Navigation */
+        header {
+            padding: 20px 0;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 20px rgba(108, 99, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 0;
+            box-shadow: 0 5px 20px rgba(108, 99, 255, 0.15);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-color);
+            font-weight: 600;
+            font-size: 16px;
+            position: relative;
+            transition: color 0.3s;
+            padding: 5px 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active {
+            color: var(--primary-color);
+        }
+
+        .nav-links a.active::after {
+            width: 100%;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            bottom: -2px;
+            left: 0;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            color: var(--dark-color);
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 100px 0 60px;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+            min-height: 260px;
+        }
+
+        .hero-image-container {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Unique Photo Frame Design */
+        .photo-frame {
+            width: 380px;
+            height: 450px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+            position: relative;
+            box-shadow: 20px 20px 60px rgba(108, 99, 255, 0.3),
+                        -20px -20px 60px rgba(255, 255, 255, 0.8);
+            animation: morphing 15s infinite;
+            overflow: hidden;
+            transition: all 0.5s ease;
+        }
+
+        @keyframes morphing {
+            0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+            25% { border-radius: 58% 42% 75% 25% / 76% 46% 54% 24%; }
+            50% { border-radius: 50% 50% 33% 67% / 55% 27% 73% 45%; }
+            75% { border-radius: 33% 67% 58% 42% / 63% 68% 32% 37%; }
+            100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        }
+
+        .photo-placeholder {
+            width: 350px;
+            height: 420px;
+            background-color: var(--light-color);
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            border-radius: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--dark-color);
+            font-weight: 600;
+            text-align: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .photo-placeholder i {
+            font-size: 100px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            opacity: 0.7;
+        }
+
+        .photo-placeholder p {
+            font-size: 18px;
+            margin-top: 10px;
+        }
+
+        #profileImage {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 70%;
+    display: block;
+}
+
+
+        .upload-btn {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: transform 0.3s, box-shadow 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .upload-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-text h1 span {
+            color: var(--secondary-color);
+            font-weight: 700;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            color: #666;
+            max-width: 500px;
+        }
+
+        /* Social Profiles Section */
+        .social-profiles {
+            margin-top: 40px;
+        }
+
+        .social-profiles h2 {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: var(--dark-color);
+        }
+
+        .profile-cards {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .profile-card {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            width: 220px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            z-index: 2;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 25px 50px rgba(108, 99, 255, 0.2);
+        }
+
+        .profile-icon {
+            font-size: 60px;
+            margin-bottom: 25px;
+            display: inline-block;
+            width: 100px;
+            height: 100px;
+            line-height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(54, 209, 220, 0.1));
+            transition: all 0.3s;
+        }
+
+        .linkedin .profile-icon {
+            color: #0077B5;
+        }
+
+        .github .profile-icon {
+            color: #333;
+        }
+
+        .profile-card:hover .profile-icon {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.2), rgba(54, 209, 220, 0.2));
+        }
+
+        .profile-card h3 {
+            font-size: 24px;
+            margin-bottom: 15px;
+            color: var(--dark-color);
+        }
+
+        .profile-card p {
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 15px;
+        }
+
+        .profile-link {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .profile-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 0;
+            height: 100%;
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            transition: width 0.3s;
+            z-index: -1;
+            border-radius: 50px;
+        }
+
+        .profile-link:hover::before {
+            width: 100%;
+        }
+
+        .profile-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        .profile-link i {
+            margin-left: 8px;
+            transition: transform 0.3s;
+        }
+
+        .profile-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Other Sections */
+        section {
+            padding: 100px 0;
+            scroll-margin-top: 80px;
+        }
+
+        .section-title {
+            font-size: 36px;
+            margin-bottom: 50px;
+            color: var(--dark-color);
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h3 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            color: #666;
+            font-size: 17px;
+        }
+
+        .skills-container {
+            flex: 1;
+        }
+
+        .skill-item {
+            margin-bottom: 25px;
+        }
+
+        .skill-name {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .skill-name span {
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .skill-bar {
+            height: 10px;
+            background-color: #e0e0e0;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-level {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            border-radius: 5px;
+            width: 0;
+            transition: width 1.5s ease-in-out;
+        }
+
+        /* Projects Section */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(108, 99, 255, 0.15);
+        }
+
+        .project-img {
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 50px;
+        }
+
+        .project-content {
+            padding: 25px;
+        }
+
+        .project-content h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+
+        .project-content p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .project-tag {
+            background: rgba(108, 99, 255, 0.1);
+            color: var(--primary-color);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .project-link {
+            display: inline-block;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .project-link:hover {
+            color: var(--accent-color);
+        }
+
+        .project-link i {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+
+        .project-link:hover i {
+            transform: translateX(5px);
+        }
+
+        /* Contact Section */
+        .contact-container {
+            display: flex;
+            gap: 60px;
+            margin-top: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .contact-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(54, 209, 220, 0.1));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 24px;
+            color: var(--primary-color);
+        }
+
+        .contact-details h4 {
+            font-size: 20px;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+
+        .contact-details p {
+            color: #666;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .submit-btn {
+            background: linear-gradient(to right, var(--primary-color), var(--accent-color));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(108, 99, 255, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: 40px 0;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: white;
+            text-decoration: none;
+        }
+
+        .copyright {
+            color: #aaa;
+            font-size: 14px;
+        }
+
+        /* Floating elements for visual interest */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(54, 209, 220, 0.1));
+            z-index: -1;
+            display:none;
+        }
+
+        .floating-1 {
+            width: 100px;
+            height: 100px;
+            top: 10%;
+            left: 5%;
+            animation: float 8s infinite ease-in-out;
+        }
+
+        .floating-2 {
+            width: 150px;
+            height: 150px;
+            bottom: 15%;
+            right: 5%;
+            animation: float 10s infinite ease-in-out reverse;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text p {
+                margin: 0 auto 30px;
+            }
+            
+            .photo-frame {
+                width: 340px;
+                height: 410px;
+            }
+            
+            .photo-placeholder {
+                width: 310px;
+                height: 380px;
+            }
+            
+            .hero-text h1 {
+                font-size: 40px;
+            }
+            
+            .about-content {
+                flex-direction: column;
+            }
+            
+            .contact-container {
+                flex-direction: column;
+            }
+            
+            .profile-corner {
+                top: 15px;
+                right: 15px;
+                padding: 8px 15px;
+            }
+            
+            .profile-photo-container {
+                width: 50px;
+                height: 50px;
+            }
+            
+            .social-link {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 100%;
+                background-color: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                z-index: 1000;
+            }
+            
+            .nav-links.active {
+                display: flex;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .hero-text h1 {
+                font-size: 36px;
+            }
+            
+            .section-title {
+                font-size: 30px;
+            }
+            
+            .profile-card {
+                width: 100%;
+                max-width: 350px;
+            }
+            
+            .profile-corner {
+                position: absolute;
+                top: 80px;
+                right: 20px;
+                background: rgba(255, 255, 255, 0.95);
+            }
+        }
+
+        @media (max-width: 480px) {
+            .photo-frame {
+                width: 300px;
+                height: 370px;
+            }
+            
+            .photo-placeholder {
+                width: 270px;
+                height: 340px;
+            }
+            
+            .hero-text h1 {
+                font-size: 32px;
+            }
+            
+            .section-title {
+                font-size: 26px;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .profile-corner {
+                top: 70px;
+                right: 10px;
+                padding: 5px 10px;
+                gap: 10px;
+            }
+            
+            .profile-photo-container {
+                width: 45px;
+                height: 45px;
+            }
+            
+            .social-link {
+                width: 35px;
+                height: 35px;
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Profile Corner with Photo and Social Links -->
+    <div class="profile-corner">
+        <div class="profile-photo-container">
+            <img src="sandhiya.jpg" alt="Sandhiya Sankar" class="profile-photo" id="cornerProfileImage">
+            <input type="file" id="cornerImageUpload" accept="image/*" style="display: block;">
+        </div>
+        <div class="social-links-corner">
+            <a href="https://www.linkedin.com/in/sandhiya-sankar" target="_blank" class="social-link linkedin-link" title="LinkedIn">
+                <i class="fab fa-linkedin-in"></i>
+            </a>
+            <a href="https://github.com/sandhiyaarulsankar" target="_blank" class="social-link github-link" title="GitHub">
+                <i class="fab fa-github"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <a href="#home" class="logo">SANDHIYA</a>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="nav-links" id="navLinks">
+                    <a href="#home" class="nav-link active">Home</a>
+                    <a href="#about" class="nav-link">About</a>
+                    <a href="#projects" class="nav-link">Projects</a>
+                    <a href="#contact" class="nav-link">Contact</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Floating Elements -->
+    <div class="floating-element floating-1"></div>
+    <div class="floating-element floating-2"></div>
+
+    <!-- Home Section -->
+    <section id="home" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-text">
+                    <h1>Hello, I'm <span>Sandhiya </span></h1>
+                    <p>A passionate developer creating innovative solutions with cutting-edge technologies. Welcome to my unique portfolio showcasing my work, skills, and professional profiles.</p>
+                    
+                    <div class="social-profiles">
+                        <div class="education-section">
+    <h2>Education</h2>
+
+    <div class="education-item">
+        🎓 <strong>SSLC (10th)</strong><br>
+        Blue Bird Matric Higher Secondary School-palladam
+    </div>
+
+    <div class="education-item">
+        🎓 <strong>HSC (12th)</strong><br>
+        Blue Bird Matric Higher Secondary School-palladam
+    </div>
+
+    <div class="education-item">
+        🎓 <strong>B.Tech – CSBS</strong><br>
+        Currently Pursuing<br>
+        Kalaignar Karunanidhi Institute of Technology -cbe
+    </div>
+    
+</div>
+
+
+                        <h2>Connect With Me</h2>
+                        <div class="profile-cards">
+                            <!-- LinkedIn Profile Card -->
+                            <div class="profile-card linkedin">
+                                <div class="profile-icon">
+                                    <i class="fab fa-linkedin"></i>
+                                </div>
+                                <h3>LinkedIn</h3>
+                                <p>Connect with me professionally, view my experience, and explore career opportunities.</p>
+                                <a href="https://www.linkedin.com/in/sandhiya-sankar" target="_blank" class="profile-link">
+                                    Visit Profile <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                            
+                            <!-- GitHub Profile Card -->
+                            <div class="profile-card github">
+                                <div class="profile-icon">
+                                    <i class="fab fa-github"></i>
+                                </div>
+                                <h3>GitHub</h3>
+                                <p>Explore my repositories, contributions, and coding projects.</p>
+                                <a href="https://github.com/sandhiyaarulsankar" target="_blank" class="profile-link">
+                                    View Projects <i class="fas fa-external-link-alt"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="photo-placeholder">
+    <img src="sandhiya.jpg" alt="Sandhiya Sankar" id="profileImage">
+</div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Creative Developer & Problem Solver</h3>
+                    <p>I'm Sandhiya , a passionate full-stack developer with experience in building web applications. I specialize in creating responsive, user-friendly interfaces and robust backend systems.</p>
+                    <p>My journey in tech started with a passion for problem-solving and creativity. I enjoy turning complex challenges into simple, beautiful, and intuitive solutions.</p>
+                    <p>When I'm not coding, you can find me exploring new technologies, contributing to open-source projects, or sharing knowledge through tech communities.</p>
+                </div>
+                <div class="skills-container">
+                    <h3 style="margin-bottom: 30px; color: var(--primary-color);">My Skills</h3>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>HTML/CSS</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="70"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>Java</span>
+                            <span>70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="70"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-name">
+                            <span>c</span>
+                            <span>85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-level" data-width="85"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Projects Section - Updated with your projects -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">My Projects</h2>
+            <div class="projects-grid">
+                <!-- E-Kart Project -->
+                <div class="project-card project-1">
+                    <div class="project-img">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">E-Kart</div>
+                        <p>A basic e-commerce cart system with product listing, cart functionality, and user authentication. Built with modern web technologies for seamless shopping experience.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">JavaScript</span>
+                            <span class="project-tag">HTML/CSS</span>
+                            <span class="project-tag">Local Storage</span>
+                            <span class="project-tag">Responsive</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- E-Commerce Project -->
+                <div class="project-card project-2">
+                    <div class="project-img">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-title">E-Commerce Website</div>
+                        <p>A fully functional e-commerce platform with product catalog, user authentication, payment gateway integration, and admin dashboard for inventory management.</p>
+                        <div class="project-tags">
+                            <span class="project-tag">oops in Java</span>
+                        </div>
+                        </div>
+                    </section>
+                            
+
+    <style>
+    .contact-section {
+        background: #f1f8ff;
+        padding: 40px 20px;
+        text-align: center;
+        border-radius: 15px;
+        margin: 40px auto;
+        max-width: 600px;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .contact-section h2 {
+        color: #1976d2;
+        margin-bottom: 25px;
+    }
+
+    .contact-item {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        font-size: 18px;
+        margin: 12px 0;
+        color: #333;
+    }
+</style>
+
+<section class="contact-section" id="contact">
+    <h2>Contact Me</h2>
+
+    <p>📧 <strong>Email:</strong> asandhiya056@gmail.com</p>
+    <p>📞 <strong>Phone:</strong> +91 63744 59698</p>
+    <p>📍 <strong>Location:</strong> Coimbatore-Tamil Nadu</p>
+</section>
